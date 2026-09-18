@@ -75,7 +75,6 @@ const personJsonLd = {
     name: 'Codify Lab',
     url: siteUrl,
   },
-}
 
 export const viewport: Viewport = {
   width: 'device-width',
