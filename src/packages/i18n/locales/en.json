@@ -130,6 +130,10 @@
           "title": "help me choose",
           "desc": "answer a quick quiz"
         },
+        "ownSite": {
+          "title": "i already have a site",
+          "desc": "i just want a system"
+        },
         "examples": "view example models"
       },
       "exampleModels": {
@@ -147,14 +151,14 @@
           "addons": "none"
         },
         "intermediate": {
-          "purpose": "a web app — with login, booking and customer history.",
+          "purpose": "a booking system with client accounts — schedule directly and get a login.",
           "siteType": "Web App",
-          "addons": "auth + db"
+          "addons": "Booking + Auth"
         },
         "advanced": {
-          "purpose": "a full online store — catalog, cart and checkout.",
+          "purpose": "a complete system — client accounts, payments and online store.",
           "siteType": "Online Store",
-          "addons": "auth + db + payments"
+          "addons": "Booking + Auth + Payments"
         }
       },
       "quiz": {
@@ -197,53 +201,53 @@
         "title": "select foundation.",
         "plans": {
           "basic": {
-            "desc": "single-page with a clean and straight-to-the-point design.",
+            "desc": "simple online catalog, for when you don't need automated booking yet.",
             "specs": [
               {
-                "title": "Fast static landing page",
-                "desc": "ideal for testing ideas and capturing leads."
+                "title": "Lean online catalog",
+                "desc": "shows your services without relying only on social media."
               },
               {
-                "title": "Responsive and dynamic design",
-                "desc": "works perfectly on any device."
+                "title": "Responsive design",
+                "desc": "works well on any phone."
               },
               {
-                "title": "Optimized Cloud hosting",
-                "desc": "ultra-fast loading to retain visitors."
+                "title": "Managed hosting",
+                "desc": "live fast, with zero technical headache."
               }
             ]
           },
           "intermediate": {
-            "desc": "multiple pages to present your business.",
+            "desc": "a simple booking system, with a site to support the operation.",
             "specs": [
               {
-                "title": "Up to 5 institutional pages",
-                "desc": "solid digital base for brand presentation."
+                "title": "Automated booking",
+                "desc": "clients schedule directly, no back-and-forth on WhatsApp."
               },
               {
-                "title": "Portfolio / Blog section",
-                "desc": "showcase your work or engage with content."
+                "title": "Management dashboard included",
+                "desc": "everything organized in one place."
               },
               {
-                "title": "Animations and micro-interactions",
-                "desc": "visual details that elevate perceived value."
+                "title": "Up to 5 presentation pages",
+                "desc": "digital base to support the brand."
               }
             ]
           },
           "advanced": {
-            "desc": "complete platform with admin dashboard.",
+            "desc": "a complete system: client accounts, payments and automation, with a bespoke site.",
             "specs": [
               {
-                "title": "Robust platform [Full-Stack]",
-                "desc": "complete administrative system for management."
+                "title": "Client accounts and history",
+                "desc": "every client with their own account and history."
               },
               {
-                "title": "API and Systems Integration",
-                "desc": "integrates third-party tools and processes."
+                "title": "Integrated payments",
+                "desc": "Stripe and Square, built into your flow."
               },
               {
-                "title": "Scalability and Performance",
-                "desc": "architecture ready to handle high traffic volumes."
+                "title": "Content automation and integrations",
+                "desc": "less time promoting, more time serving clients."
               }
             ]
           },
@@ -267,15 +271,21 @@
         }
       },
       "step2": {
-        "title": "project objective.",
+        "title": "visual identity.",
+        "derived_objective_label": "your system will be a:",
+        "reasons": {
+          "booking": "automated booking needs its own scheduling and confirmation logic.",
+          "accounts": "client accounts need secure login and saved history.",
+          "payments": "online payments need a secure Stripe/Square integration.",
+          "no_automation": "you didn't pick any automation — a single page already covers it.",
+          "flexible": "this is just a reference for timeline and budget — if it doesn't match what you had in mind, we adjust it in conversation."
+        },
         "objectives": {
           "Landing Page": "Landing Page",
           "Site Institucional": "Corporate Site",
           "Web App": "Web App",
-          "Loja Virtual": "E-Commerce",
-          "Outro": "Other"
+          "Loja Virtual": "E-Commerce"
         },
-        "custom_objective_placeholder": "describe your vision...",
         "colors_label": "Colors and Brand Intention",
         "colors_placeholder": "e.g.: black and yellow, minimalist look...",
         "assets_alert": "Asset creation requires bespoke design. This implies <0>additional costs and days</0> to the delivery time.",
@@ -285,13 +295,17 @@
         "btn_create": "CREATE"
       },
       "step3": {
-        "title": "system add-ons.",
+        "title": "what your system will automate.",
         "included_card": {
           "qr": "DEDICATED MANAGEMENT APP INCLUDED",
-          "hosting": "MANAGED HOSTING",
+          "hosting": "SYSTEM INFRASTRUCTURE",
           "price": "[¥4,000/MO]"
         },
         "addons": {
+          "booking": {
+            "title": "Booking",
+            "desc": "clients schedule without going through WhatsApp."
+          },
           "auth": {
             "title": "Auth",
             "desc": "allow users to create accounts."

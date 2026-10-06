@@ -130,6 +130,10 @@
           "title": "me ajude a escolher",
           "desc": "responder um quiz rápido"
         },
+        "ownSite": {
+          "title": "já tenho site",
+          "desc": "só quero um sistema"
+        },
         "examples": "ver modelos de exemplo"
       },
       "exampleModels": {
@@ -147,14 +151,14 @@
           "addons": "nenhum"
         },
         "intermediate": {
-          "purpose": "web app — com login, agendamento e histórico do cliente.",
+          "purpose": "sistema de agendamento com cadastro de clientes — marca direto e já cria conta.",
           "siteType": "Web App",
-          "addons": "auth + db"
+          "addons": "Agendamento + Auth"
         },
         "advanced": {
-          "purpose": "loja virtual completa — catálogo, carrinho e checkout.",
+          "purpose": "sistema completo — cadastro de clientes, pagamentos e loja virtual.",
           "siteType": "Loja Virtual",
-          "addons": "auth + db + payments"
+          "addons": "Agendamento + Auth + Payments"
         }
       },
       "quiz": {
@@ -200,53 +204,53 @@
         "title": "escolha a base.",
         "plans": {
           "basic": {
-            "desc": "página única com design limpo e direto ao ponto.",
+            "desc": "catálogo online simples, pra quem ainda não precisa de agendamento automatizado.",
             "specs": [
               {
-                "title": "Landing page estática rápida",
-                "desc": "ideal para testar ideias e capturar contatos."
+                "title": "Catálogo online enxuto",
+                "desc": "mostra seus serviços sem depender só de rede social."
               },
               {
-                "title": "Design responsivo e dinâmico",
-                "desc": "funciona perfeitamente em qualquer dispositivo."
+                "title": "Design responsivo",
+                "desc": "funciona bem em qualquer celular."
               },
               {
-                "title": "Hospedagem em Cloud otimizada",
-                "desc": "carregamento ultra-rápido para não perder visitas."
+                "title": "Hospedagem gerenciada",
+                "desc": "no ar rápido, sem dor de cabeça técnica."
               }
             ]
           },
           "intermediate": {
-            "desc": "múltiplas páginas para apresentar o negócio.",
+            "desc": "sistema simples de agendamento, com um site pra sustentar a operação.",
             "specs": [
               {
-                "title": "Até 5 páginas institucionais",
-                "desc": "base digital sólida para a apresentação da marca."
+                "title": "Agendamento automatizado",
+                "desc": "cliente marca direto, sem ida e volta no whatsapp."
               },
               {
-                "title": "Sessão de Portfólio / Blog",
-                "desc": "apresente seu trabalho ou engaje com conteúdo."
+                "title": "Painel de gerenciamento incluso",
+                "desc": "você organiza tudo num só lugar."
               },
               {
-                "title": "Animações e micro-interações",
-                "desc": "detalhes visuais que elevam a percepção de valor."
+                "title": "Até 5 páginas de apresentação",
+                "desc": "base digital pra sustentar a marca."
               }
             ]
           },
           "advanced": {
-            "desc": "plataforma completa com painel administrativo.",
+            "desc": "sistema completo: cadastro de clientes, pagamentos e automações, com site sob medida.",
             "specs": [
               {
-                "title": "Plataforma robusta [Full-Stack]",
-                "desc": "sistema administrativo completo para gerenciamento."
+                "title": "Cadastro e histórico de clientes",
+                "desc": "cada cliente com conta e histórico próprio."
               },
               {
-                "title": "Integração de APIs e Sistemas",
-                "desc": "integra ferramentas e processos de terceiros."
+                "title": "Pagamentos integrados",
+                "desc": "Stripe e Square, direto no seu fluxo."
               },
               {
-                "title": "Escalabilidade e Performance",
-                "desc": "arquitetura pronta para receber alto volume de tráfego."
+                "title": "Automação de conteúdo e integrações",
+                "desc": "menos tempo divulgando, mais tempo atendendo."
               }
             ]
           },
@@ -270,15 +274,21 @@
         }
       },
       "step2": {
-        "title": "objetivo do projeto.",
+        "title": "a identidade visual.",
+        "derived_objective_label": "seu sistema será um:",
+        "reasons": {
+          "booking": "agendamento automatizado precisa de uma lógica própria de horários e confirmações.",
+          "accounts": "cadastro de clientes exige login e histórico guardado com segurança.",
+          "payments": "pagamento online exige integração segura com Stripe/Square.",
+          "no_automation": "você não marcou nenhuma automação — uma página única já resolve.",
+          "flexible": "é só uma referência de prazo e orçamento — se não bater com o que você imaginava, a gente ajusta na conversa."
+        },
         "objectives": {
           "Landing Page": "Landing Page",
           "Site Institucional": "Site Institucional",
           "Web App": "Web App",
-          "Loja Virtual": "Loja Virtual",
-          "Outro": "Outro"
+          "Loja Virtual": "Loja Virtual"
         },
-        "custom_objective_placeholder": "descreva sua visão...",
         "colors_label": "Cores e Intenção da Marca",
         "colors_placeholder": "ex: preto e amarelo, visual minimalista...",
         "assets_alert": "A criação de assets exige design sob medida. Isso implica em <0>acréscimo de custos e dias</0> ao prazo de entrega.",
@@ -288,13 +298,17 @@
         "btn_create": "CRIAR"
       },
       "step3": {
-        "title": "adicionais do sistema.",
+        "title": "o que seu sistema vai automatizar.",
         "included_card": {
           "qr": "APP DE GERENCIAMENTO DEDICADO INCLUSO",
-          "hosting": "HOSPEDAGEM GERENCIADA",
+          "hosting": "INFRAESTRUTURA DO SISTEMA",
           "price": "[¥4.000/MÊS]"
         },
         "addons": {
+          "booking": {
+            "title": "Agendamento",
+            "desc": "cliente marca horário sem passar pelo whatsapp."
+          },
           "auth": {
             "title": "Auth",
             "desc": "permitir que usuários criem contas."

@@ -12,18 +12,18 @@ import React, {
 import { sendGAEvent } from '@/lib'
 import { Plan } from '@/slides'
 
-const BUILDER_STEP_NAMES = ['choice', 'quiz', 'plan', 'scope', 'addons', 'contact'] as const
+const BUILDER_STEP_NAMES = ['choice', 'quiz', 'plan', 'addons', 'scope', 'contact'] as const
 
-interface Addons {
+export interface Addons {
   auth: boolean
   db: boolean
   payments: boolean
   seo: boolean
+  booking: boolean
 }
 
 interface Scope {
   objective: string
-  customObjective: string
   colors: string
   hasLogo: boolean
   hasImages: boolean
@@ -39,8 +39,13 @@ interface Contact {
 
 export interface QuizAnswer {
   tier?: Exclude<Plan, null | 'scale'>
-  objective?: string
-  addons?: { auth?: boolean; db?: boolean; payments?: boolean; seo?: boolean }
+  addons?: {
+    auth?: boolean
+    db?: boolean
+    payments?: boolean
+    seo?: boolean
+    booking?: boolean
+  }
 }
 
 export interface QuizState {
@@ -51,9 +56,18 @@ export interface QuizState {
 
 const initialQuizState: QuizState = { questionIndex: 0, answers: [], showResult: false }
 
+export function deriveObjective(plan: Plan, addons: Addons): string {
+  if (plan === 'basic') return 'Landing Page'
+  if (addons.payments) return 'Loja Virtual'
+  if (addons.auth || addons.db || addons.booking) return 'Web App'
+  return 'Site Institucional'
+}
+
 interface BuilderContextType {
   step: number
   setStep: React.Dispatch<React.SetStateAction<number>>
+  hasOwnSite: boolean
+  setHasOwnSite: React.Dispatch<React.SetStateAction<boolean>>
   plan: Plan
   setPlan: React.Dispatch<React.SetStateAction<Plan>>
   addons: Addons
@@ -77,16 +91,17 @@ const BuilderContext = createContext<BuilderContextType | undefined>(undefined)
 
 export function BuilderProvider({ children }: { children: ReactNode }) {
   const [step, setStep] = useState(1)
+  const [hasOwnSite, setHasOwnSite] = useState(false)
   const [plan, setPlan] = useState<Plan>(null)
   const [addons, setAddons] = useState<Addons>({
     auth: false,
     db: false,
     payments: false,
     seo: false,
+    booking: false,
   })
   const [scope, setScope] = useState<Scope>({
     objective: '',
-    customObjective: '',
     colors: '',
     hasLogo: true,
     hasImages: true,
@@ -107,11 +122,17 @@ export function BuilderProvider({ children }: { children: ReactNode }) {
 
   const resetBuilder = useCallback(() => {
     setStep(1)
+    setHasOwnSite(false)
     setPlan(null)
-    setAddons({ auth: false, db: false, payments: false, seo: false })
+    setAddons({
+      auth: false,
+      db: false,
+      payments: false,
+      seo: false,
+      booking: false,
+    })
     setScope({
       objective: '',
-      customObjective: '',
       colors: '',
       hasLogo: true,
       hasImages: true,
@@ -138,46 +159,37 @@ export function BuilderProvider({ children }: { children: ReactNode }) {
   }, [step])
 
   useEffect(() => {
-    setScope((prev) => {
-      if (plan === 'basic' && prev.objective !== 'Landing Page') {
-        return { ...prev, objective: 'Landing Page' }
-      }
-      if (
-        plan === 'intermediate' &&
-        !['Landing Page', 'Site Institucional', 'Web App'].includes(prev.objective)
-      ) {
-        return { ...prev, objective: 'Site Institucional' }
-      }
-      return prev
-    })
-
     if (pendingQuizAddonsRef.current) {
       setAddons(pendingQuizAddonsRef.current)
       pendingQuizAddonsRef.current = null
     } else {
-      setAddons({ auth: false, db: false, payments: false, seo: false })
+      setAddons({
+        auth: false,
+        db: false,
+        payments: false,
+        seo: false,
+        booking: false,
+      })
     }
   }, [plan])
 
   useEffect(() => {
-    setAddons((prev) => {
-      const next = { ...prev }
-      const isSimple =
-        scope.objective === 'Landing Page' || scope.objective === 'Site Institucional'
-      if (isSimple) {
-        next.auth = false
-        next.db = false
-        next.payments = false
-      }
-      return next
+    setScope((prev) => {
+      if (!plan) return prev
+
+      const objective = deriveObjective(plan, addons)
+      if (prev.objective === objective) return prev
+      return { ...prev, objective }
     })
-  }, [scope.objective])
+  }, [plan, addons])
 
   return (
     <BuilderContext.Provider
       value={{
         step,
         setStep,
+        hasOwnSite,
+        setHasOwnSite,
         plan,
         setPlan,
         addons,

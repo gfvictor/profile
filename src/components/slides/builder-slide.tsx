@@ -13,22 +13,29 @@ export type Plan = 'basic' | 'intermediate' | 'advanced' | 'scale' | null
 
 export function BuilderSlide() {
   const { t } = useTranslation()
-  const { step, setStep, plan, addons, scope, contact, status, setStatus } = useBuilder()
+  const { step, setStep, hasOwnSite, plan, addons, scope, contact, status, setStatus } =
+    useBuilder()
 
   const pegatrouxaRef = useRef<HTMLInputElement>(null)
 
   const nextStep = () => {
     if (step < 6) {
-      if (step === 3 && plan === 'scale') setStep(6)
+      if (hasOwnSite && step === 4) setStep(6)
+      else if (step === 3 && plan === 'scale') setStep(6)
       else setStep(step + 1)
     }
   }
   const prevStep = () => {
     if (step > 1) {
-      if (step === 6 && plan === 'scale') setStep(3)
+      if (hasOwnSite && step === 4) setStep(1)
+      else if (hasOwnSite && step === 6) setStep(4)
+      else if (step === 6 && plan === 'scale') setStep(3)
       else setStep(step - 1)
     }
   }
+
+  const totalSteps = hasOwnSite ? 3 : 6
+  const displayStep = hasOwnSite ? ({ 1: 1, 4: 2, 6: 3 }[step] ?? 1) : step
 
   const submitRequest = async () => {
     if (contact.email) {
@@ -50,20 +57,25 @@ export function BuilderSlide() {
 Novo Projeto (Builder)
 ----------------------
 
-Plano: ${plan}
+${hasOwnSite ? 'Tipo: Sistema pra site já existente (sem construção de site novo)' : `Plano: ${plan}`}
 
 Add-ons:
+- Agendamento: ${addons.booking ? 'Sim' : 'Não'}
 - Auth: ${addons.auth ? 'Sim' : 'Não'}
 - Database: ${addons.db ? 'Sim' : 'Não'}
 - Pagamentos: ${addons.payments ? 'Sim' : 'Não'}
 - SEO: ${addons.seo ? 'Sim' : 'Não'}
-
+${
+  hasOwnSite
+    ? ''
+    : `
 Escopo:
-- Objetivo: ${scope.objective} ${scope.objective === 'Outro' ? `(${scope.customObjective})` : ''}
+- Objetivo: ${scope.objective}
 - Cores: ${scope.colors || 'N/A'}
 - Possui Logo: ${scope.hasLogo ? 'Sim' : 'Não (Precisa Criar)'}
 - Possui Imagens: ${scope.hasImages ? 'Sim' : 'Não (Precisa Criar)'}
-
+`
+}
 Observações do cliente:
 ${contact.notes || 'Nenhuma observação.'}
       `.trim()
@@ -83,7 +95,7 @@ ${contact.notes || 'Nenhuma observação.'}
   }
 
   const getEstimates = () => {
-    if (!plan || plan === 'scale')
+    if (!hasOwnSite && (!plan || plan === 'scale'))
       return {
         price: t('slides.builder.visualizer.upon_request'),
         time: t('slides.builder.visualizer.tbd'),
@@ -91,19 +103,29 @@ ${contact.notes || 'Nenhuma observação.'}
 
     let price = 0
     let days = 0
-    if (plan === 'basic') {
-      price = 45000
-      days = 3
-    }
-    if (plan === 'intermediate') {
-      price = 85000
-      days = 5
-    }
-    if (plan === 'advanced') {
-      price = 155000
-      days = 10
+
+    if (hasOwnSite) {
+      price = 120000
+      days = 7
+    } else {
+      if (plan === 'basic') {
+        price = 45000
+        days = 3
+      }
+      if (plan === 'intermediate') {
+        price = 85000
+        days = 5
+      }
+      if (plan === 'advanced') {
+        price = 155000
+        days = 10
+      }
     }
 
+    if (addons.booking) {
+      price += 15000
+      days += 2
+    }
     if (addons.auth) {
       price += 10000
       days += 1
@@ -121,11 +143,11 @@ ${contact.notes || 'Nenhuma observação.'}
       days += 1
     }
 
-    if (!scope.hasLogo) {
+    if (!hasOwnSite && !scope.hasLogo) {
       price += 15000
       days += 2
     }
-    if (!scope.hasImages) {
+    if (!hasOwnSite && !scope.hasImages) {
       price += 10000
       days += 1
     }
@@ -148,9 +170,9 @@ ${contact.notes || 'Nenhuma observação.'}
       case 3:
         return <Step1Plan />
       case 4:
-        return <Step2Scope />
-      case 5:
         return <Step3Addons />
+      case 5:
+        return <Step2Scope />
       case 6:
         return <Step4Contact pegatrouxaRef={pegatrouxaRef} />
       default:
@@ -173,6 +195,7 @@ ${contact.notes || 'Nenhuma observação.'}
             >
               <BuilderVisualizer
                 plan={plan}
+                hasOwnSite={hasOwnSite}
                 addons={addons}
                 price={getEstimates().price}
                 time={getEstimates().time}
@@ -184,7 +207,8 @@ ${contact.notes || 'Nenhuma observação.'}
         <div className="flex h-full w-full flex-col lg:order-1 lg:w-7/12">
           <div className="mb-6 flex items-center justify-between lg:mb-8">
             <div className="text-foreground font-mono text-[10px] font-bold tracking-widest uppercase lg:text-sm">
-              {t('slides.builder.step')} {step} <span className="text-accent">/</span> 6
+              {t('slides.builder.step')} {displayStep} <span className="text-accent">/</span>{' '}
+              {totalSteps}
             </div>
             <h3 className="slide-eyebrow !mb-0 text-right">
               {t('slides.builder.eyebrow')}
@@ -224,6 +248,7 @@ ${contact.notes || 'Nenhuma observação.'}
                 >
                   <BuilderVisualizer
                     plan={plan}
+                    hasOwnSite={hasOwnSite}
                     addons={addons}
                     price={getEstimates().price}
                     time={getEstimates().time}
@@ -251,7 +276,7 @@ ${contact.notes || 'Nenhuma observação.'}
                     </button>
                     {step < 6 ? (
                       <button
-                        disabled={(step === 3 && !plan) || (step === 4 && !scope.objective)}
+                        disabled={step === 3 && !plan}
                         className="border-accent text-accent hover:bg-accent disabled:border-border disabled:text-muted-foreground hover:text-background border px-6 py-2 font-mono text-xs font-bold tracking-widest uppercase transition-colors disabled:bg-transparent"
                         onClick={nextStep}
                       >

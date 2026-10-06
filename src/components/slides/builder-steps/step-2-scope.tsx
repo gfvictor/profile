@@ -1,19 +1,19 @@
 'use client'
 
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslation, Trans as Translate } from 'react-i18next'
 import { useBuilder } from '@/providers'
 
 export function Step2Scope() {
   const { t } = useTranslation()
-  const { plan, scope, setScope, quizAccepted } = useBuilder()
+  const { plan, scope, setScope, addons } = useBuilder()
 
-  const availableObjs =
-    plan === 'basic'
-      ? ['Landing Page']
-      : plan === 'intermediate'
-        ? ['Landing Page', 'Site Institucional', 'Web App']
-        : ['Landing Page', 'Site Institucional', 'Web App', 'Loja Virtual', 'Outro']
+  const reasonKeys: string[] = []
+  if (addons.booking) reasonKeys.push('booking')
+  if (addons.auth || addons.db) reasonKeys.push('accounts')
+  if (addons.payments) reasonKeys.push('payments')
+  if (reasonKeys.length === 0) reasonKeys.push('no_automation')
+  reasonKeys.push('flexible')
 
   return (
     <div className="flex flex-col gap-2 lg:gap-6">
@@ -21,51 +21,29 @@ export function Step2Scope() {
         {t('slides.builder.step2.title')}
       </h4>
 
-      {!quizAccepted && (
-        <div className="flex flex-col">
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
-            {availableObjs.map((obj) => (
-              <button
-                key={t(`slides.builder.step2.objectives.${obj}`)}
-                onClick={() => setScope((prev) => ({ ...prev, objective: obj }))}
-                className={`border p-2 font-mono text-[9px] uppercase transition-colors sm:p-2.5 sm:text-[10px] lg:p-3 lg:text-[10px] ${
-                  scope.objective === obj
-                    ? 'border-accent bg-accent/10 text-accent'
-                    : 'border-border text-muted-foreground hover:border-accent/50'
-                }`}
-              >
-                {t(`slides.builder.step2.objectives.${obj}`)}
-              </button>
-            ))}
-          </div>
-
-          <AnimatePresence>
-            {scope.objective === 'Outro' && (
-              <motion.div
-                initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                animate={{ opacity: 1, height: 'auto', marginTop: 4 }}
-                exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="overflow-hidden"
-              >
-                <textarea
-                  placeholder={t('slides.builder.step2.custom_objective_placeholder')}
-                  value={scope.customObjective}
-                  onChange={(e) =>
-                    setScope((prev) => ({ ...prev, customObjective: e.target.value }))
-                  }
-                  className="border-border bg-background/50 focus:border-accent placeholder:font-koho placeholder:text-muted-foreground/50 h-12 w-full resize-none border p-2 font-mono text-[10px] transition-colors outline-none placeholder:text-xs placeholder:lowercase sm:text-xs lg:h-20 lg:text-xs"
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
+      <div className="border-accent/30 bg-accent/5 flex flex-col gap-2 border p-2 lg:p-4">
+        <div className="flex items-center justify-between">
+          <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase lg:text-[10px]">
+            {t('slides.builder.step2.derived_objective_label')}
+          </span>
+          <span className="text-accent font-mono text-[12px] font-bold uppercase lg:text-xs">
+            {scope.objective ? t(`slides.builder.step2.objectives.${scope.objective}`) : '-'}
+          </span>
         </div>
-      )}
+        <ul className="border-accent/20 text-muted-foreground/80 flex flex-col gap-2 border-t pt-2 font-mono text-[10px] lowercase lg:text-[10px]">
+          {reasonKeys.map((key) => (
+            <li key={key} className="flex gap-2 text-start">
+              <span className="text-accent">•</span>
+              <span>{t(`slides.builder.step2.reasons.${key}`)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {plan !== 'scale' && (
-        <div className="flex flex-col gap-3 lg:gap-6">
+        <div className="mt-2 flex flex-col gap-3 lg:gap-6">
           <div className="flex flex-col gap-2">
-            <label className="text-muted-foreground font-mono text-[9px] uppercase lg:text-[10px]">
+            <label className="text-muted-foreground font-mono text-[10px] uppercase lg:text-[10px]">
               {t('slides.builder.step2.colors_label')}
             </label>
             <input

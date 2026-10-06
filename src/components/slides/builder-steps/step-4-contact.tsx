@@ -12,7 +12,7 @@ interface Step4ContactProps {
 
 export function Step4Contact({ pegatrouxaRef }: Step4ContactProps) {
   const { t } = useTranslation()
-  const { contact, setContact, status, setStatus, setStep, setPlan } = useBuilder()
+  const { contact, setContact, status, setStatus, setStep, setPlan, setHasOwnSite } = useBuilder()
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   if (status === 'success') {
@@ -35,6 +35,7 @@ export function Step4Contact({ pegatrouxaRef }: Step4ContactProps) {
               setTimeout(() => {
                 setStep(1)
                 setPlan(null)
+                setHasOwnSite(false)
                 setStatus('idle')
               }, 500)
             }}
