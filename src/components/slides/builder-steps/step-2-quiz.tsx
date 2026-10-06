@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { useBuilder, type QuizAnswer } from '@/providers'
+import { deriveObjective, useBuilder, type QuizAnswer } from '@/providers'
 import type { Plan } from '@/slides'
 
 type Tier = Exclude<Plan, null | 'scale'>
@@ -41,14 +41,14 @@ const QUESTIONS: {
     answers: {
       a: { tier: 'basic' },
       b: { tier: 'intermediate' },
-      c: { tier: 'advanced' },
+      c: { tier: 'advanced', addons: { auth: true, db: true, payments: true, booking: true } },
     },
   },
   {
     key: 'q2',
     answers: {
       a: { tier: 'basic' },
-      b: { tier: 'intermediate', addons: { db: true } },
+      b: { tier: 'intermediate', addons: { booking: true } },
       c: { tier: 'advanced', addons: { auth: true, db: true, payments: true } },
     },
   },
@@ -63,9 +63,9 @@ const QUESTIONS: {
   {
     key: 'q4',
     answers: {
-      a: { objective: 'Site Institucional' },
-      b: { objective: 'Web App', addons: { auth: true, db: true } },
-      c: { objective: 'Loja Virtual', addons: { auth: true, db: true, payments: true } },
+      a: {},
+      b: { addons: { auth: true, db: true, booking: true } },
+      c: { addons: { auth: true, db: true, payments: true } },
     },
   },
 ]
@@ -127,34 +127,27 @@ export function Step2Quiz() {
     const leaders = (['basic', 'intermediate', 'advanced'] as Tier[]).filter(
       (candidate) => counts[candidate] === maxCount,
     )
-    const tier = leaders.length === 1 ? leaders[0] : tierVotes[0] || 'basic'
+    let tier = leaders.length === 1 ? leaders[0] : tierVotes[0] || 'basic'
 
-    let objective = answers.find((a) => a.objective)?.objective || 'Site Institucional'
-    if (tier === 'basic') {
-      objective = 'Landing Page'
-    } else if (
-      tier === 'intermediate' &&
-      !['Landing Page', 'Site Institucional', 'Web App'].includes(objective)
-    ) {
-      objective = 'Site Institucional'
-    }
-
-    const rawAddons = answers.reduce(
+    const addons = answers.reduce(
       (acc, a) => ({
         auth: acc.auth || !!a.addons?.auth,
         db: acc.db || !!a.addons?.db,
         payments: acc.payments || !!a.addons?.payments,
         seo: acc.seo || !!a.addons?.seo,
+        booking: acc.booking || !!a.addons?.booking,
       }),
-      { auth: false, db: false, payments: false, seo: false },
+      { auth: false, db: false, payments: false, seo: false, booking: false },
     )
-    const isSimple = objective === 'Landing Page' || objective === 'Site Institucional'
-    const addons = {
-      auth: isSimple ? false : rawAddons.auth,
-      db: isSimple ? false : rawAddons.db,
-      payments: isSimple ? false : rawAddons.payments && tier !== 'intermediate',
-      seo: rawAddons.seo,
+
+    // o tier precisa comportar o que a pessoa pediu nos addons, nunca o contrário
+    if (addons.payments) {
+      tier = 'advanced'
+    } else if ((addons.auth || addons.db || addons.booking) && tier === 'basic') {
+      tier = 'intermediate'
     }
+
+    const objective = deriveObjective(tier, addons)
 
     return { tier, objective, addons }
   }
@@ -167,7 +160,9 @@ export function Step2Quiz() {
   }
 
   const { tier, objective, addons } = computeResult()
-  const activeAddons = (['auth', 'db', 'payments', 'seo'] as const).filter((key) => addons[key])
+  const activeAddons = (['booking', 'auth', 'payments', 'seo'] as const).filter(
+    (key) => addons[key],
+  )
 
   return (
     <div className="flex h-full flex-col">
