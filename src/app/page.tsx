@@ -9,7 +9,6 @@ import { ThemeToggle, LanguageToggle } from '@/actions'
 import { useTheme } from 'next-themes'
 import { CookieConsent, VerticalIndex, TypewriterText } from '@/ui'
 import { useSlides, useSlideNavigation } from '@/hooks'
-import { useBuilder } from '@/providers'
 
 export default function Home() {
   const { t, i18n } = useTranslation()
@@ -21,11 +20,10 @@ export default function Home() {
   const [mounted, setMounted] = useState(false)
   const slides = useSlides()
   const { activeSlide, setActiveSlide, handlers } = useSlideNavigation(slides.length)
-  const { step } = useBuilder()
 
   const isBuilderActive = slides[activeSlide]?.id === 'builder'
-  const isHeaderCompact = isBuilderActive && step !== 2
-  const isHeaderCompactDesktop = isBuilderActive && step >= 3
+  const isHeaderCompact = isBuilderActive
+  const isHeaderCompactDesktop = isBuilderActive
 
   useEffect(() => {
     setMounted(true)
