@@ -112,13 +112,12 @@
         "addons": "追加機能:",
         "assets": "アセット:",
         "estimated_investment": "予想総投資額",
-        "estimated_time": "予想納期 <1>(支払い後)</1>",
+        "estimated_time": "予想納期",
         "upon_request": "要相談",
         "tbd": "未定",
         "work_days": "営業日",
         "awaiting": "パラメータを待機中...",
-        "tier": "プラン",
-        "tax": "(税込)"
+        "tax": "税込"
       },
       "choice": {
         "help": {
@@ -132,25 +131,25 @@
       "exampleModels": {
         "title": "サンプルモデル",
         "siteTypeLabel": "サイトタイプ：",
-        "addonsLabel": "アドオン：",
+        "addonsLabel": "モジュール:",
         "tabs": {
-          "basic": "ベーシック",
-          "intermediate": "インターミディエイト",
-          "advanced": "アドバンス"
+          "basic": "サイト",
+          "intermediate": "Webアプリ",
+          "advanced": "ECサイト"
         },
         "basic": {
           "purpose": "1ページ完結のランディングページ — シンプルで、顧客アカウントなし。",
-          "siteType": "ランディングページ",
-          "addons": "なし"
+          "siteType": "サイト",
+          "addons": "モジュールなし"
         },
         "intermediate": {
           "purpose": "ウェブアプリ — ログイン、予約、利用履歴付き。",
-          "siteType": "ウェブアプリ",
+          "siteType": "Webアプリ",
           "addons": "Auth"
         },
         "advanced": {
           "purpose": "本格的なオンラインストア — カタログ、カート、決済まで。",
-          "siteType": "オンラインストア",
+          "siteType": "ECサイト",
           "addons": "Auth + Payments"
         }
       },
@@ -162,76 +161,78 @@
         "recommendation_title": "おすすめ:",
         "accept": "このおすすめを使う",
         "manual": "自分で選ぶ",
-        "summary_site": "サイトの種類:",
-        "summary_addons": "追加機能:",
-        "summary_no_addons": "追加機能なし",
+        "summary_site": "タイプ:",
+        "scale": {
+          "desc": "他システムとの連携が必要なことを最初のご相談でお伝えください — その部分は別途、個別にお見積りします。",
+          "cta": "プロジェクトについて相談する"
+        },
         "q1": {
-          "title": "既にサイトがありますか、それともゼロから始めますか?",
-          "a": { "title": "ゼロから始める", "desc": "シンプルで分かりやすいものが欲しい" },
-          "b": { "title": "基本的なサイトがある", "desc": "進化させたい" },
-          "c": { "title": "本格的なシステムが必要", "desc": "ログイン・決済・予約" }
+          "title": "サイトに必要な主な機能は?",
+          "a": {
+            "title": "紹介と情報提供",
+            "desc": "自己紹介、サービス、連絡先"
+          },
+          "b": {
+            "title": "専用の会員エリア",
+            "desc": "予約、注文、履歴"
+          },
+          "c": {
+            "title": "オンライン販売",
+            "desc": "商品やサービスの販売（決済付き）"
+          }
         },
         "q2": {
-          "title": "顧客はサイトとやり取りしますか?",
-          "a": { "title": "いいえ、情報のみ", "desc": "やり取りなし" },
-          "b": { "title": "はい、予約や問い合わせ", "desc": "簡単なやり取り" },
-          "c": { "title": "はい、購入や決済", "desc": "オンラインストア" }
+          "title": "最初からGoogle検索に表示されたいですか?",
+          "a": {
+            "title": "今は優先度が低い",
+            "desc": "まずはサイトを公開したい"
+          },
+          "b": {
+            "title": "はい、見つけてほしい",
+            "desc": "検索での visibility"
+          },
+          "c": {
+            "title": "はい、事業にとって必須",
+            "desc": "検索流入に依存している"
+          }
         },
         "q3": {
-          "title": "使うのはあなただけ、それともチームも?",
-          "a": { "title": "自分だけ", "desc": "シンプルな1つのログイン" },
-          "b": { "title": "自分 + チーム", "desc": "複数アカウントが必要" },
-          "c": { "title": "他のシステムと連携したい", "desc": "例：使っているPOSやERP" }
+          "title": "使うのはあなただけ、それとも既に使っているものと連携が必要?",
+          "a": {
+            "title": "自分だけ、シンプルに",
+            "desc": "1つのログインで十分"
+          },
+          "b": {
+            "title": "自分 + チーム",
+            "desc": "複数アカウントが必要"
+          },
+          "c": {
+            "title": "他のシステムと連携したい",
+            "desc": "例：使っているPOS、ERP、Excel"
+          }
         },
-        "q4": {
-          "title": "サイトに必要な主な機能は?",
-          "a": { "title": "紹介と情報提供", "desc": "自己紹介、サービス、連絡先" },
-          "b": { "title": "専用の会員エリア", "desc": "予約、注文、履歴" },
-          "c": { "title": "オンライン販売", "desc": "商品やサービスの販売" }
-        }
+        "summary_page_size": "規模:",
+        "summary_modules": "モジュール:",
+        "summary_no_modules": "モジュールなし"
       },
       "step1": {
-        "title": "ベースを選択.",
-        "table": {
-          "sessions": {
-            "label": "セクション数",
-            "basic": "4セクション",
-            "intermediate": "7セクション",
-            "advanced": "オーダーメイド"
-          },
-          "integrations": "外部連携",
-          "access": "アクセス",
-          "access_solo": "ソロ",
-          "access_team": "管理者 + チーム",
-          "select": "選択する",
-          "legend": "✓ = アドオンとして利用可能（別料金）"
-        }
-      },
-      "step2": {
-        "title": "プロジェクトの目的.",
         "objectives": {
-          "Landing Page": "ランディングページ",
-          "Site Institucional": "コーポレートサイト",
+          "Site": "サイト",
           "Web App": "Webアプリ",
           "Loja Virtual": "ECサイト"
         },
-        "colors_label": "カラーとブランドの意図",
-        "colors_placeholder": "例：黒と黄色、ミニマリストな外観...",
-        "assets_alert": "アセット作成には専用のデザインが必要です。これにより、納期に<0>追加費用と日数が加算</0>されます。",
-        "logo_label": "ロゴ?",
-        "images_label": "画像?",
-        "btn_have": "ある",
-        "btn_create": "作成する"
-      },
-      "step3": {
-        "title": "サイトの機能.",
         "included_card": {
           "site": "本格的なウェブサイト",
-          "qr": "専用管理アプリ 込み",
+          "app": "専用管理アプリ",
+          "social": "自動宣伝投稿 込み",
           "hosting": "マネージドホスティング",
           "price": "[¥4,400/月 - 税込]"
         },
         "addons": {
+          "social": {
+            "title": "Social",
+            "desc": "カタログからSNS投稿を自動生成。"
+          },
           "auth": {
             "title": "Auth",
             "desc": "アカウント、ログイン、データ保存。"
@@ -244,15 +245,44 @@
             "title": "SEO",
             "desc": "Google検索に対応したサイトに。"
           },
-          "social": {
-            "title": "Social",
-            "desc": "カタログ宣伝用の自動投稿。"
+          "shipping": {
+            "title": "発送管理",
+            "desc": "配送拠点：各注文の宛先・日付・状況を一元管理。"
+          },
+          "expiry": {
+            "title": "賞味期限管理",
+            "desc": "在庫の賞味期限管理とアラート。"
           }
         },
-        "payments_warning": "* <0>決済</0> には <1>auth</1> が必要です。",
-        "social_warning": "* <0>social</0> はadvancedプランのみ利用可能です。"
+        "new_badge": "新",
+        "included_badge": "標準",
+        "page_size_label": "サイトの規模",
+        "page_sizes": {
+          "single": "1ページ",
+          "medium": "〜5ページ",
+          "large": "6ページ以上"
+        },
+        "objective_label": "サイトタイプ",
+        "site_modules_title": "サイトのモジュール",
+        "panel_title": "管理パネル",
+        "site_info_title": "サイトについて",
+        "identity_title": "ビジュアルアイデンティティ",
+        "locked_badge": "サイトタイプで決定"
       },
-      "step4": {
+      "step2": {
+        "title": "デザインとブランド.",
+        "colors_label": "カラーとブランドの意図",
+        "colors_placeholder": "例：黒と黄色、ミニマリストな外観...",
+        "assets_alert": "アセット作成には専用のデザインが必要です。これにより、納期に<0>追加費用と日数が加算</0>されます。",
+        "logo_label": "ロゴ?",
+        "images_label": "画像?",
+        "btn_have": "ある",
+        "btn_create": "作成する",
+        "identity_intro": "どのようなサイトにしたいか、より良く理解するためのものです。初回のご相談や開発がスムーズになります。",
+        "reference_label": "参考サイト（任意）",
+        "reference_placeholder": "例：好きなサイトやInstagramなど..."
+      },
+      "step3": {
         "title": "リクエストを完了.",
         "name_placeholder": "お名前",
         "whatsapp_placeholder": "電話番号",

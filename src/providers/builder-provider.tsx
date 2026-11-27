@@ -5,25 +5,28 @@ import React, {
   useContext,
   useState,
   useEffect,
-  useRef,
   useCallback,
+  useRef,
   ReactNode,
 } from 'react'
 import { sendGAEvent } from '@/lib'
 import { Plan } from '@/slides'
 
-const BUILDER_STEP_NAMES = ['plan', 'quiz', 'addons', 'scope', 'contact'] as const
+const BUILDER_STEP_NAMES = ['site', 'identity', 'modules', 'contact'] as const
 
-interface Addons {
+export interface Addons {
   auth: boolean
   payments: boolean
   seo: boolean
-  social: boolean
+  shipping: boolean
+  expiry: boolean
 }
 
 interface Scope {
+  pageSize: string
   objective: string
   colors: string
+  reference: string
   hasLogo: boolean
   hasImages: boolean
 }
@@ -37,10 +40,10 @@ interface Contact {
 }
 
 export interface QuizAnswer {
-  tier?: Exclude<Plan, null | 'scale'>
   objective?: string
+  pageSize?: string
   addons?: { auth?: boolean; payments?: boolean; seo?: boolean }
-  forceAdvanced?: boolean
+  recommendScale?: boolean
 }
 
 export interface QuizState {
@@ -51,23 +54,22 @@ export interface QuizState {
 
 const initialQuizState: QuizState = { questionIndex: 0, answers: [], showResult: false }
 
-export function getPlanObjectives(plan: Plan): string[] {
-  return plan === 'basic'
-    ? ['Landing Page']
-    : plan === 'intermediate'
-      ? ['Landing Page', 'Site Institucional', 'Web App', 'Loja Virtual']
-      : ['Landing Page', 'Site Institucional', 'Web App', 'Loja Virtual']
+const EMPTY_ADDONS: Addons = {
+  auth: false,
+  payments: false,
+  seo: false,
+  shipping: false,
+  expiry: false,
 }
 
-export function getAvailableObjectives(plan: Plan, addons: Addons): string[] {
-  const needsSystem = addons.auth || addons.payments || addons.social
+export const OBJECTIVES = ['Site', 'Web App', 'Loja Virtual'] as const
 
-  return getPlanObjectives(plan).filter((obj) => {
-    if (obj === 'Landing Page') return !needsSystem
-    if (obj === 'Site Institucional') return !addons.social
-    if (obj === 'Loja Virtual') return addons.payments
-    return true
-  })
+export const PAGE_SIZES = ['single', 'medium', 'large'] as const
+
+const OBJECTIVE_ADDON_SIGNATURE: Record<string, { auth: boolean | null; payments: boolean }> = {
+  Site: { auth: null, payments: false },
+  'Web App': { auth: true, payments: false },
+  'Loja Virtual': { auth: true, payments: true },
 }
 
 interface BuilderContextType {
@@ -87,9 +89,8 @@ interface BuilderContextType {
   setQuiz: React.Dispatch<React.SetStateAction<QuizState>>
   resetQuiz: () => void
   resetBuilder: () => void
-  applyQuizRecommendation: (tier: Plan, objective: string, addons: Addons) => void
-  quizAccepted: boolean
-  setQuizAccepted: React.Dispatch<React.SetStateAction<boolean>>
+  applyQuizRecommendation: (objective: string, pageSize: string, addons: Addons) => void
+  selectObjective: (objective: string) => void
 }
 
 const BuilderContext = createContext<BuilderContextType | undefined>(undefined)
@@ -97,15 +98,12 @@ const BuilderContext = createContext<BuilderContextType | undefined>(undefined)
 export function BuilderProvider({ children }: { children: ReactNode }) {
   const [step, setStep] = useState(1)
   const [plan, setPlan] = useState<Plan>(null)
-  const [addons, setAddons] = useState<Addons>({
-    auth: false,
-    payments: false,
-    seo: false,
-    social: false,
-  })
+  const [addons, setAddons] = useState<Addons>(EMPTY_ADDONS)
   const [scope, setScope] = useState<Scope>({
+    pageSize: '',
     objective: '',
     colors: '',
+    reference: '',
     hasLogo: true,
     hasImages: true,
   })
@@ -118,33 +116,41 @@ export function BuilderProvider({ children }: { children: ReactNode }) {
   })
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle')
   const [quiz, setQuiz] = useState<QuizState>(initialQuizState)
-  const [quizAccepted, setQuizAccepted] = useState(false)
   const resetQuiz = useCallback(() => setQuiz(initialQuizState), [])
   const isFirstStepRender = useRef(true)
-  const pendingQuizAddonsRef = useRef<Addons | null>(null)
 
   const resetBuilder = useCallback(() => {
     setStep(1)
     setPlan(null)
-    setAddons({ auth: false, payments: false, seo: false, social: false })
+    setAddons(EMPTY_ADDONS)
     setScope({
+      pageSize: '',
       objective: '',
       colors: '',
+      reference: '',
       hasLogo: true,
       hasImages: true,
     })
     setQuiz(initialQuizState)
-    setQuizAccepted(false)
   }, [])
 
   const applyQuizRecommendation = useCallback(
-    (tier: Plan, objective: string, quizAddons: Addons) => {
-      pendingQuizAddonsRef.current = quizAddons
-      setPlan(tier)
-      setScope((prev) => ({ ...prev, objective }))
+    (objective: string, pageSize: string, quizAddons: Addons) => {
+      setScope((prev) => ({ ...prev, objective, pageSize }))
+      setAddons(quizAddons)
     },
     [],
   )
+
+  const selectObjective = useCallback((objective: string) => {
+    const signature = OBJECTIVE_ADDON_SIGNATURE[objective]
+    setScope((prev) => ({ ...prev, objective }))
+    setAddons((prev) => ({
+      ...prev,
+      auth: signature.auth === null ? prev.auth : signature.auth,
+      payments: signature.payments,
+    }))
+  }, [])
 
   useEffect(() => {
     if (isFirstStepRender.current) {
@@ -153,52 +159,6 @@ export function BuilderProvider({ children }: { children: ReactNode }) {
     }
     sendGAEvent('event', 'builder_step_view', { step_name: BUILDER_STEP_NAMES[step - 1] })
   }, [step])
-
-  useEffect(() => {
-    setScope((prev) => {
-      if (plan === 'basic' && prev.objective !== 'Landing Page') {
-        return { ...prev, objective: 'Landing Page' }
-      }
-      if (plan === 'intermediate' && !getPlanObjectives(plan).includes(prev.objective)) {
-        return { ...prev, objective: 'Site Institucional' }
-      }
-      return prev
-    })
-
-    if (pendingQuizAddonsRef.current) {
-      setAddons(pendingQuizAddonsRef.current)
-      pendingQuizAddonsRef.current = null
-    } else {
-      setAddons({ auth: false, payments: false, seo: false, social: false })
-    }
-  }, [plan])
-
-  useEffect(() => {
-    setAddons((prev) => {
-      const next = { ...prev }
-      if (scope.objective === 'Landing Page') {
-        next.auth = false
-        next.payments = false
-        next.social = false
-      }
-      if (scope.objective === 'Site Institucional') {
-        next.social = false
-      }
-      if (plan !== 'advanced') {
-        next.social = false
-      }
-      return next
-    })
-  }, [scope.objective, plan])
-
-  useEffect(() => {
-    setScope((prev) => {
-      if (prev.objective && !getAvailableObjectives(plan, addons).includes(prev.objective)) {
-        return { ...prev, objective: '' }
-      }
-      return prev
-    })
-  }, [addons, plan])
 
   return (
     <BuilderContext.Provider
@@ -220,8 +180,7 @@ export function BuilderProvider({ children }: { children: ReactNode }) {
         resetQuiz,
         resetBuilder,
         applyQuizRecommendation,
-        quizAccepted,
-        setQuizAccepted,
+        selectObjective,
       }}
     >
       {children}

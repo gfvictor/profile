@@ -6,11 +6,11 @@ import { useTranslation, Trans as Translate } from 'react-i18next'
 import { TermsModal } from '@/ui'
 import { useBuilder } from '@/providers'
 
-interface Step5ContactProps {
+interface Step4ContactProps {
   pegatrouxaRef: React.RefObject<HTMLInputElement | null>
 }
 
-export function Step5Contact({ pegatrouxaRef }: Step5ContactProps) {
+export function Step4Contact({ pegatrouxaRef }: Step4ContactProps) {
   const { t } = useTranslation()
   const { contact, setContact, status, setStatus, setStep, setPlan } = useBuilder()
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -50,7 +50,7 @@ export function Step5Contact({ pegatrouxaRef }: Step5ContactProps) {
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
       <h4 className="font-koho text-foreground text-xl lowercase lg:text-2xl">
-        {t('slides.builder.step4.title')}
+        {t('slides.builder.step3.title')}
       </h4>
       <div className="absolute top-[-9999px] left-[-9999px]" aria-hidden="true" tabIndex={-1}>
         <input
@@ -66,46 +66,46 @@ export function Step5Contact({ pegatrouxaRef }: Step5ContactProps) {
         <div className="relative flex w-full flex-col">
           <input
             type="text"
-            placeholder={t('slides.builder.step4.name_placeholder')}
+            placeholder={t('slides.builder.step3.name_placeholder')}
             value={contact.name}
             onChange={(e) => setContact((prev) => ({ ...prev, name: e.target.value }))}
             className="peer text-foreground border-accent/30 focus:border-accent placeholder:font-koho h-10 w-full border-b bg-transparent px-1 font-mono text-[16px] transition-colors placeholder:text-transparent placeholder:lowercase focus:outline-none sm:text-sm"
           />
           <div className="text-muted-foreground/50 pointer-events-none absolute top-[10px] left-1 font-mono text-xs transition-opacity peer-focus:opacity-0 peer-[:not(:placeholder-shown)]:opacity-0 sm:text-sm">
-            {t('slides.builder.step4.name_placeholder')} <span className="text-accent">*</span>
+            {t('slides.builder.step3.name_placeholder')} <span className="text-accent">*</span>
           </div>
         </div>
 
         <div className="relative flex w-full flex-col">
           <input
             type="tel"
-            placeholder={t('slides.builder.step4.whatsapp_placeholder')}
+            placeholder={t('slides.builder.step3.whatsapp_placeholder')}
             value={contact.whatsapp}
             onChange={(e) => setContact((prev) => ({ ...prev, whatsapp: e.target.value }))}
             className="peer text-foreground border-accent/30 focus:border-accent placeholder:font-koho h-10 w-full border-b bg-transparent px-1 font-mono text-[16px] transition-colors placeholder:text-transparent placeholder:lowercase focus:outline-none sm:text-sm"
           />
           <div className="text-muted-foreground/50 pointer-events-none absolute top-[10px] left-1 font-mono text-xs transition-opacity peer-focus:opacity-0 peer-[:not(:placeholder-shown)]:opacity-0 sm:text-sm">
-            {t('slides.builder.step4.whatsapp_placeholder')} <span className="text-accent">*</span>
+            {t('slides.builder.step3.whatsapp_placeholder')} <span className="text-accent">*</span>
           </div>
         </div>
 
         <div className="relative flex w-full flex-col">
           <input
             type="email"
-            placeholder={t('slides.builder.step4.email_placeholder')}
+            placeholder={t('slides.builder.step3.email_placeholder')}
             value={contact.email}
             onChange={(e) => setContact((prev) => ({ ...prev, email: e.target.value }))}
             className="peer text-foreground border-accent/30 focus:border-accent placeholder:font-koho h-10 w-full border-b bg-transparent px-1 text-left font-mono text-[16px] transition-colors placeholder:text-transparent placeholder:lowercase focus:outline-none sm:text-sm"
           />
           <div className="text-muted-foreground/50 pointer-events-none absolute top-[10px] left-1 font-mono text-xs transition-opacity peer-focus:opacity-0 peer-[:not(:placeholder-shown)]:opacity-0 sm:text-sm">
-            {t('slides.builder.step4.email_placeholder')}{' '}
+            {t('slides.builder.step3.email_placeholder')}{' '}
             <span className="lowercase opacity-70">(opcional)</span>
           </div>
         </div>
 
         <div className="relative flex w-full flex-col">
           <textarea
-            placeholder={t('slides.builder.step4.notes_placeholder')}
+            placeholder={t('slides.builder.step3.notes_placeholder')}
             value={contact.notes}
             onChange={(e) => setContact((prev) => ({ ...prev, notes: e.target.value }))}
             onWheel={(e) => e.stopPropagation()}
@@ -114,7 +114,7 @@ export function Step5Contact({ pegatrouxaRef }: Step5ContactProps) {
             className="peer text-foreground border-accent/30 focus:border-accent placeholder:font-koho xs:h-24 h-16 w-full touch-pan-y resize-none border bg-transparent p-2 font-mono text-[16px] transition-colors placeholder:text-transparent placeholder:lowercase focus:outline-none sm:text-sm"
           />
           <div className="text-muted-foreground/50 pointer-events-none absolute top-2 left-2 font-mono text-xs transition-opacity peer-focus:opacity-0 peer-[:not(:placeholder-shown)]:opacity-0 sm:text-sm">
-            {t('slides.builder.step4.notes_placeholder')}{' '}
+            {t('slides.builder.step3.notes_placeholder')}{' '}
             <span className="lowercase opacity-70">(opcional)</span>
           </div>
         </div>

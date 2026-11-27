@@ -112,13 +112,12 @@
         "addons": "Add-ons:",
         "assets": "Assets:",
         "estimated_investment": "Investimento Total",
-        "estimated_time": "prazo est. <1>(após pagamento)</1>",
+        "estimated_time": "prazo estimado",
         "upon_request": "Sob Consulta",
         "tbd": "A definir",
         "work_days": "dias úteis",
         "awaiting": "Aguardando parâmetros...",
-        "tier": "plano",
-        "tax": "(IMPOSTO INCL.)"
+        "tax": "c/ imposto"
       },
       "choice": {
         "help": {
@@ -132,16 +131,16 @@
       "exampleModels": {
         "title": "modelos de exemplo",
         "siteTypeLabel": "tipo de site:",
-        "addonsLabel": "add-ons:",
+        "addonsLabel": "módulos:",
         "tabs": {
-          "basic": "basic",
-          "intermediate": "intermediate",
-          "advanced": "advanced"
+          "basic": "Site",
+          "intermediate": "Web App",
+          "advanced": "Loja Virtual"
         },
         "basic": {
           "purpose": "landing page única — direto ao ponto.",
-          "siteType": "Landing Page",
-          "addons": "nenhum"
+          "siteType": "Site",
+          "addons": "nenhum módulo"
         },
         "intermediate": {
           "purpose": "web app — com login, agendamento e histórico do cliente.",
@@ -162,79 +161,78 @@
         "recommendation_title": "recomendamos:",
         "accept": "usar essa recomendação",
         "manual": "prefiro escolher sozinho",
-        "summary_site": "tipo de site:",
-        "summary_addons": "add-ons:",
-        "summary_no_addons": "nenhum add-on",
+        "summary_site": "tipo:",
+        "scale": {
+          "desc": "mencione a necessidade de integração com outro sistema no primeiro contato — essa parte é orçada separadamente, sob medida.",
+          "cta": "falar sobre meu projeto"
+        },
         "q1": {
-          "title": "já tem site ou vai começar do zero?",
-          "a": { "title": "começando do zero", "desc": "quero algo simples e direto" },
-          "b": { "title": "tenho um site básico", "desc": "quero evoluir" },
+          "title": "o que o site precisa fazer?",
+          "a": {
+            "title": "apresentar e informar",
+            "desc": "quem sou, serviços, contato"
+          },
+          "b": {
+            "title": "área própria pro cliente",
+            "desc": "agendamentos, pedidos, histórico"
+          },
           "c": {
-            "title": "preciso de um sistema completo",
-            "desc": "login, pagamento, agendamento"
+            "title": "vender online",
+            "desc": "produtos ou serviços com pagamento"
           }
         },
         "q2": {
-          "title": "seus clientes vão interagir com o site?",
-          "a": { "title": "não, só informação", "desc": "sem interação" },
-          "b": { "title": "sim, agendamento ou contato", "desc": "interação simples" },
-          "c": { "title": "sim, compra ou pagamento", "desc": "loja online" }
+          "title": "precisa aparecer no google desde o início?",
+          "a": {
+            "title": "não é prioridade agora",
+            "desc": "foco é só ter o site no ar"
+          },
+          "b": {
+            "title": "sim, quero ser encontrado",
+            "desc": "visibilidade em buscas"
+          },
+          "c": {
+            "title": "sim, é essencial pro negócio",
+            "desc": "depende de busca orgânica"
+          }
         },
         "q3": {
-          "title": "só você vai usar o sistema, ou tem equipe?",
-          "a": { "title": "só eu", "desc": "cadastro único, sem complicação" },
-          "b": { "title": "eu + equipe", "desc": "preciso de múltiplos acessos" },
-          "c": { "title": "preciso integrar outro sistema", "desc": "ex: pdv, erp que já uso" }
+          "title": "só você vai usar, ou precisa encaixar com algo que já usa?",
+          "a": {
+            "title": "só eu, sem complicação",
+            "desc": "cadastro único"
+          },
+          "b": {
+            "title": "eu + minha equipe",
+            "desc": "múltiplos acessos"
+          },
+          "c": {
+            "title": "preciso integrar com outro sistema",
+            "desc": "ex: pdv, erp, planilha que já uso"
+          }
         },
-        "q4": {
-          "title": "o que o site precisa fazer?",
-          "a": { "title": "apresentar e informar", "desc": "quem sou, serviços, contato" },
-          "b": { "title": "área própria dedicada", "desc": "agendamentos, pedidos, histórico" },
-          "c": { "title": "vender online", "desc": "produtos ou serviços" }
-        }
+        "summary_page_size": "tamanho:",
+        "summary_modules": "módulos:",
+        "summary_no_modules": "nenhum módulo"
       },
       "step1": {
-        "title": "escolha o plano.",
-        "table": {
-          "sessions": {
-            "label": "Seções",
-            "basic": "4 seções",
-            "intermediate": "7 seções",
-            "advanced": "sob medida"
-          },
-          "integrations": "Integrações",
-          "access": "Acesso",
-          "access_solo": "solo",
-          "access_team": "admin + equipe",
-          "select": "selecionar",
-          "legend": "✓ = disponível como add-on (pago à parte)"
-        }
-      },
-      "step2": {
-        "title": "objetivo do projeto.",
         "objectives": {
-          "Landing Page": "Landing Page",
-          "Site Institucional": "Site Institucional",
+          "Site": "Site",
           "Web App": "Web App",
           "Loja Virtual": "Loja Virtual"
         },
-        "colors_label": "Cores e Intenção da Marca",
-        "colors_placeholder": "ex: preto e amarelo, visual minimalista...",
-        "assets_alert": "A criação de assets exige design sob medida. Isso implica em <0>acréscimo de custos e dias</0> ao prazo de entrega.",
-        "logo_label": "Logo?",
-        "images_label": "Imagens?",
-        "btn_have": "TENHO",
-        "btn_create": "CRIAR"
-      },
-      "step3": {
-        "title": "funcionalidades do site.",
         "included_card": {
           "site": "SITE PROFISSIONAL",
-          "qr": "APP DE GERENCIAMENTO DEDICADO INCLUSO",
+          "app": "APP DE GERENCIAMENTO DEDICADO",
+          "social": "DIVULGAÇÃO AUTOMÁTICA INCLUSA",
           "hosting": "HOSPEDAGEM GERENCIADA",
           "price": "[¥4.400/MÊS - IMPOSTO INCL.]"
         },
         "addons": {
+          "social": {
+            "title": "Social",
+            "desc": "gerador de posts do seu catálogo pra redes sociais."
+          },
           "auth": {
             "title": "Cadastro",
             "desc": "cliente cria login pra agendar e ver o histórico."
@@ -247,15 +245,44 @@
             "title": "Visibilidade",
             "desc": "seu site pronto para pesquisas no google."
           },
-          "social": {
-            "title": "Social",
-            "desc": "posts automáticos pra divulgar seu catálogo."
+          "shipping": {
+            "title": "Despacho",
+            "desc": "central de envio: endereço, data e status de cada encomenda."
+          },
+          "expiry": {
+            "title": "Validade",
+            "desc": "controle de estoque com data de validade e alerta de vencimento."
           }
         },
-        "payments_warning": "* <0>pagamento</0> requer <1>cadastro</1>.",
-        "social_warning": "* <0>social</0> disponível só no plano advanced."
+        "new_badge": "novo",
+        "included_badge": "incluso",
+        "page_size_label": "tamanho do site",
+        "page_sizes": {
+          "single": "1 página",
+          "medium": "até 5 páginas",
+          "large": "6+ páginas"
+        },
+        "objective_label": "tipo de site",
+        "site_modules_title": "módulos do site",
+        "panel_title": "painel de gestão",
+        "site_info_title": "sobre o site",
+        "identity_title": "identidade visual",
+        "locked_badge": "definido pelo tipo"
       },
-      "step4": {
+      "step2": {
+        "title": "aparência e identidade.",
+        "colors_label": "Cores e Intenção da Marca",
+        "colors_placeholder": "ex: preto e amarelo, visual minimalista...",
+        "assets_alert": "A criação de assets exige design sob medida. Isso implica em <0>acréscimo de custos e dias</0> ao prazo de entrega.",
+        "logo_label": "Logo?",
+        "images_label": "Imagens?",
+        "btn_have": "TENHO",
+        "btn_create": "CRIAR",
+        "identity_intro": "isso ajuda a entender melhor o tipo de site que você deseja, facilitando o contato inicial e o desenvolvimento.",
+        "reference_label": "referência visual (opcional)",
+        "reference_placeholder": "ex: site ou instagram que você gosta..."
+      },
+      "step3": {
         "title": "finalizar solicitação.",
         "name_placeholder": "seu nome",
         "whatsapp_placeholder": "seu whatsapp",
